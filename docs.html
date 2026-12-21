@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التوثيق — حاسبة مواسير الكهرباء ونسبة الامتلاء · Eng Amer Karim</title>
+<meta name="description" content="توثيق حاسبة مواسير الكهرباء: الرموز والوحدات، مساحة الكابلات ونسبة الامتلاء، جدول المقاسات وأقصى عدد كابلات، قاعدة الطول والأكواع، مثال محلول، المصادر وحدود الاستخدام.">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="التوثيق — حاسبة مواسير الكهرباء ونسبة الامتلاء">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Masura/docs.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1220;--card:#101b2d;--line:#1e2f47;--ink:#e9f0fb;--mut:#96a7c2;--gold:#ffd08a;--mint:#8ff0b8;--blue:#9fc7ff}
+body{margin:0;background:radial-gradient(1000px 520px at 85% -10%,#132340 0%,var(--bg) 60%);color:var(--ink);
+ font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.85}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(9,16,29,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+.hd{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800}
+.back{margin-inline-start:auto;color:#cfe0ff;text-decoration:none;background:#16233a;border:1px solid var(--line);
+ border-radius:999px;padding:6px 13px;font-size:.88rem}
+.back:hover{border-color:#33507d}
+h1{font-size:1.9rem;line-height:1.4;margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:1.22rem;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 4px;color:#cfe0ff}
+p{color:#c8d6ea}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+ul,ol{color:#c8d6ea;padding-inline-start:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid #1a2942;vertical-align:top}
+th{background:#0d1930;color:#b9c9e4;font-size:.84rem}
+tr:last-child td{border-bottom:none}
+code{background:#0b1626;border:1px solid #1d2f49;border-radius:6px;padding:1px 6px;font-size:.9em;color:#cfe6ff;direction:ltr;unicode-bidi:isolate}
+.eq{background:#0b1626;border:1px solid #1d2f49;border-inline-start:3px solid var(--blue);border-radius:10px;
+ padding:9px 12px;margin:8px 0;direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace;
+ font-size:.92rem;color:#d8ecff;overflow-x:auto}
+.eq b{color:var(--gold)}
+.note{background:#0b1a2c;border:1px solid #1e3350;border-inline-start:3px solid var(--mint);border-radius:10px;padding:11px 14px;color:#c8d8ef;font-size:.92rem}
+.warn{background:#241a0d;border-color:#5a3f1c;border-inline-start-color:#ffb86b;color:#ffd9a8}
+.num{direction:ltr;display:inline-block}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 34px;color:var(--mut);font-size:.88rem}
+footer a{color:#a9c4ea;text-decoration:none;margin-inline-end:12px}
+footer a:hover{color:#e8f0ff}
+@media(max-width:600px){h1{font-size:1.45rem}.eq{font-size:.84rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd"><div class="brand">Eng Amer Karim</div><a class="back" href="index.html">← رجوع للحاسبة</a></div>
+</header>
+<div class="wrap">
+<h1>توثيق حاسبة مواسير الكهرباء ونسبة الامتلاء</h1>
+<p class="sub">كل رقم في مقاس الماسورة والامتلاء والتكلفة مكتوب هنا بمعادلته ومصدره.</p>
+
+<h2>الفكرة في سطرين</h2>
+<div class="card">
+<p>مقطع الكابل وعدده بيحددوا مساحتهم الكلية، ونسبة الامتلاء المسموحة بتحدد أصغر ماسورة تنفعهم. الحاسبة بتحسب الاتنين وتختار المقاس وتوريك الامتلاء الفعلي وأقصى عدد كابلات في كل مقاس.</p>
+<p>الهدف إنك متجيبش ماسورة ضيقة تحتاج تكسر الحيطة بعد كده، ولا ماسورة كبيرة على الفاضي.</p>
+</div>
+
+<h2>١. الرموز والوحدات</h2>
+<div class="card"><table>
+<thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th></tr></thead><tbody>
+<tr><td><code>S</code></td><td>مقطع الكابل (مساحة النحاس)</td><td>مم²</td></tr>
+<tr><td><code>d_c</code></td><td>القطر الخارجي للكابل</td><td>مم</td></tr>
+<tr><td><code>n</code></td><td>عدد الكابلات</td><td>عدد</td></tr>
+<tr><td><code>f</code></td><td>نسبة الامتلاء المسموحة</td><td>٪</td></tr>
+<tr><td><code>A_c</code></td><td>مساحة كابل واحد</td><td>مم²</td></tr>
+<tr><td><code>A_t</code></td><td>مساحة كل الكابلات</td><td>مم²</td></tr>
+<tr><td><code>A_req</code></td><td>المساحة المطلوبة للماسورة</td><td>مم²</td></tr>
+<tr><td><code>D_i</code></td><td>القطر الداخلي للماسورة</td><td>مم</td></tr>
+</tbody></table></div>
+
+<h2>٢. المعادلات خطوة بخطوة</h2>
+
+<h3>الخطوة ١ — مساحة الكابل</h3>
+<div class="eq">A_c = π × (d_c / 2)²</div>
+<p>القطر الخارجي من جدول أقطار المقاطع القياسية (تقديري من كتالوجات)، والمساحة دي هي اللي بتشغل حيز في الماسورة — مش مساحة النحاس.</p>
+
+<h3>الخطوة ٢ — مساحة كل الكابلات</h3>
+<div class="eq">A_t = n × A_c</div>
+
+<h3>الخطوة ٣ — المساحة المطلوبة للماسورة</h3>
+<div class="eq">A_req = A_t / (f / 100)</div>
+<p>لو الامتلاء ٤٠٪، فالماسورة لازم تكون مساحتها ٢٫٥ ضعف مساحة الكابلات على الأقل.</p>
+
+<h3>الخطوة ٤ — اختيار الماسورة</h3>
+<div class="eq">الماسورة = أصغر D_i بحيث π×(D_i/2)² ≥ A_req</div>
+<p>المقاسات القياسية وأقطارها الداخلية: ١٦ (١٣٫٥) · ٢٠ (١٧٫٠) · ٢٥ (٢١٫٥) · ٣٢ (٢٨٫٠) · ٤٠ (٣٥٫٥) · ٥٠ (٤٤٫٥) · ٦٣ (٥٦٫٠) مم.</p>
+
+<h3>الخطوة ٥ — الامتلاء الفعلي وأقصى عدد</h3>
+<div class="eq">f_actual = A_t / (π×(D_i/2)²) × 100<br>أقصى عدد = ⌊ مساحة الماسورة × (f/100) ÷ A_c ⌋</div>
+
+<h3>الخطوة ٦ — الطول والأكواع</h3>
+<div class="eq">الطول المسموح = 30 − 3 × عدد الأكواع ٩٠°<br>المتبقي = الطول المسموح − طول المسار</div>
+
+<h3>الخطوة ٧ — التكلفة</h3>
+<div class="eq">التكلفة = طول الماسورة × سعر المتر + الأكواع × سعر الكوع + n × الطول × سعر متر الكابل</div>
+
+<h2>٣. مثال محلول بالأرقام</h2>
+<div class="card">
+<p>٣ كابلات ٢٫٥ مم² (قطر خارجي ٤٫١ مم) · امتلاء مسموح ٤٠٪ · مسار ٢٥ م · كوعين · ماسورة ٢٨ جنيه/م · كوع ١٢ جنيه · كابل ١٨ جنيه/م.</p>
+<table>
+<thead><tr><th>البند</th><th>الحساب</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>مساحة كابل واحد</td><td>π × (4.1/2)²</td><td><span class="num">13.20 mm²</span></td></tr>
+<tr><td>مساحة ٣ كابلات</td><td>3 × 13.20</td><td><span class="num">39.61 mm²</span></td></tr>
+<tr><td>المطلوب للماسورة</td><td>39.61 ÷ 0.40</td><td><span class="num">99.02 mm²</span></td></tr>
+<tr><td>الماسورة المختارة</td><td>١٦ مم داخلي ١٣٫٥ = ١٤٣٫١٤ مم²</td><td><b><span class="num">16 mm</span></b></td></tr>
+<tr><td>الامتلاء الفعلي</td><td>39.61 ÷ 143.14</td><td><span class="num">27.7 %</span> ✓ أقل من ٤٠</td></tr>
+<tr><td>أقصى عدد كابلات</td><td>⌊143.14 × 0.40 ÷ 13.20⌋</td><td><span class="num">4</span></td></tr>
+<tr><td>الطول المسموح</td><td>30 − 3×2</td><td><span class="num">24 m</span></td></tr>
+<tr><td>المتبقي</td><td>24 − 25</td><td><span class="num">−1 m</span> (تحذير علبة سحب)</td></tr>
+<tr><td>تكلفة الماسورة والأكواع</td><td>25 × 28 + 2 × 12</td><td><span class="num">724 EGP</span></td></tr>
+<tr><td>تكلفة الكابل</td><td>3 × 25 × 18</td><td><span class="num">1,350 EGP</span></td></tr>
+<tr><td><b>الإجمالي</b></td><td>724 + 1,350</td><td><b><span class="num">2,074 EGP</span></b></td></tr>
+</tbody></table>
+<p>الأرقام دي هي نفسها اللي بتطلع في الحاسبة بنفس المدخلات.</p>
+</div>
+
+<h2>٤. المصادر</h2>
+<div class="card">
+<ul>
+<li><b>نسبة الامتلاء ٤٠٪ لثلاثة كابلات أو أكتر و٥٣٪ لكابل واحد</b> — القيم المتعارف عليها في اشتراطات تركيب المواسير الكهربائية (NEC الفصل ٩، جدول ١: ٥٣٪ لكابل واحد، ٣١٪ لكابلين، ٤٠٪ لأكتر من كابلين).</li>
+<li><b>الأقطار الخارجية للكابلات</b> — قيم تقريبية لكابلات نحاس/PVC أحادية الوجه من كتالوجات المصنّعين، <b>تقديرية</b> وبتختلف بحسب الماركة ونوع العزل.</li>
+<li><b>الأقطار الداخلية للمواسير</b> — أقطار داخلية تقريبية لمواسير PVC قياسية (١٦ حتى ٦٣ مم)، <b>تقديرية</b>.</li>
+<li><b>قاعدة ٣٠ متر و٣ متر لكل كوع</b> — ممارسة تنفيذية شائعة لمسارات المواسير، مش بند كود برقم. الكود المطبق هو المرجع.</li>
+</ul>
+<div class="note">سياسة المصادر: نسبة الامتلاء مذكورة بمرجعها، والأقطار مكتوب جنبها «تقديرية» لأنها من كتالوجات مختلفة، ومفيش رقم بند مخترع.</div>
+</div>
+
+<h2>٥. حدود الاستخدام</h2>
+<div class="card">
+<ul>
+<li>دي حاسبة <b>مقاس ماسورة وامتلاء</b>، مش حساب هبوط جهد ولا تحديد مقطع كابل من الحمل (ده مشروع ١٢٩ كابل).</li>
+<li>مش داخلة: الاحتكاك وسهولة السحب حسب عدد الأكواع الفعلي، والحرارة داخل الماسورة، وتأثير التجميع (derating) على حمل الكابل.</li>
+<li>الأقطار تقديرية — لو عندك كتالوج الكابل، استخدم قطره الحقيقي، والنتيجة ممكن تتغير بمقاس كامل.</li>
+<li>الكابلات المسلحة والأرمورد ومتعددة الأوجه أسمك من الجدول ومش ممثلة فيه.</li>
+<li>قاعدة الطول والأكواع تنفيذية تقديرية؛ الكود المطبق ومسافات علب السحب هو المرجع.</li>
+</ul>
+</div>
+
+<h2>٦. حدود الإدخال</h2>
+<div class="card"><table>
+<thead><tr><th>المدخل</th><th>المدى</th><th>لو خرجت عن المدى</th></tr></thead><tbody>
+<tr><td>مقطع الكابل</td><td><span class="num">1.5 – 240 mm²</span></td><td>بيتقص على أقرب ٠٫٥، وبياخد أقرب مقطع قياسي أكبر</td></tr>
+<tr><td>عدد الكابلات</td><td><span class="num">1 – 20</span></td><td>بيتقص على عدد صحيح</td></tr>
+<tr><td>نسبة الامتلاء</td><td><span class="num">20 – 60 %</span></td><td>بتتقص على أقرب ١٪</td></tr>
+<tr><td>طول المسار</td><td><span class="num">1 – 200 m</span></td><td>بيتقص على أقرب متر</td></tr>
+<tr><td>عدد الأكواع</td><td><span class="num">0 – 8</span></td><td>بيتقص على عدد صحيح</td></tr>
+<tr><td>الأسعار</td><td>ماسورة <span class="num">5 – 400</span> · كوع <span class="num">2 – 150</span> · كابل <span class="num">2 – 600</span> جنيه</td><td>بتتقص على أقرب جنيه</td></tr>
+<tr><td>خانة فاضية أو نص</td><td>—</td><td>بترجع للحد الأدنى بدل NaN</td></tr>
+</tbody></table>
+<p>مفيش حالة بتطلّع NaN: نسبة الامتلاء ≥ ٢٠٪ بالمدى المقصوص، وعدد الكابلات ≥ ١، فمفيش قسمة على صفر.</p></div>
+
+<h2>٧. الاختبارات المتطرفة</h2>
+<div class="card"><table>
+<thead><tr><th>الحالة</th><th>المدخلات</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>أكبر حمل</td><td>٢٤٠ مم² × ٢٠ كابل · امتلاء ٢٠٪ · مسار ٢٠٠ م · ٨ أكواع</td><td>مساحة ١١٬٠٣١ مم² · مطلوب ٥٥٬١٥٥ مم² → أكبر من ماسورة ٦٣ مع تحذير التقسيم · تكلفة ٢٬٤٨١٬٢٠٠ جنيه</td></tr>
+<tr><td>أصغر حمل</td><td>١٫٥ مم² × كابل واحد · امتلاء ٦٠٪ · مسار ١ م · بدون أكواع</td><td>مساحة ٩٫٠٨ مم² · ماسورة ١٦ · امتلاء ٦٫٣٪ · أقصى ٩ كابلات</td></tr>
+<tr><td>قيم فوق الحد</td><td>كل الخانات ٩٩٩</td><td>بتتقص على الحدود (٢٤٠ مم² · ٢٠ كابل · ٦٠٪ · ٢٠٠ م · ٨ أكواع) والحساب بيكمل</td></tr>
+<tr><td>خانات فاضية</td><td>كل الخانات فاضية</td><td>بترجع للحد الأدنى، صفر NaN</td></tr>
+<tr><td>مسار طويل</td><td>مسار ٤٠ م بأكواع</td><td>تحذير بتجاوز الطول المسموح والحاجة لعلبة سحب</td></tr>
+</tbody></table></div>
+
+<h2>٨. ملاحظة على الأرقام</h2>
+<div class="card"><p>كل رقم في الصفحة متاح للقراءة برمجياً من <code>window.__masura.values</code> بعد أي تعديل. لو راجعت رقم ولقيته مختلف، القياس هو المرجع.</p></div>
+
+<div class="foot">Eng Amer Karim — حاسبة مواسير الكهرباء ونسبة الامتلاء · <a href="index.html">الحاسبة</a></div>
+</div>
+</body>
+</html>
